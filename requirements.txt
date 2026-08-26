@@ -1,0 +1,8 @@
+Flask>=3.0.3
+pandas>=2.3.1
+numpy>=2.3.0
+scikit-learn>=1.7.1
+joblib>=1.4.2
+matplotlib>=3.9.2
+seaborn>=0.13.2
+gunicorn>=23.0.0; platform_system != "Windows"

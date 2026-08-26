@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Placement Readiness Predictor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark glass-nav">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="/">Placement Readiness Predictor</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto gap-lg-3">
+            <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Log In</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero-section">
+      <div class="hero-art" aria-hidden="true">
+        {% if hero_image_exists %}
+        <img src="{{ url_for('static', filename='images/placement-ai-hero.png') }}" alt="" onerror="this.hidden = true" />
+        {% endif %}
+        <div class="hero-art-grid"></div>
+        <div class="hero-art-glow hero-art-glow-left"></div>
+        <div class="hero-art-glow hero-art-glow-right"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">AI-powered student placement assessment</span>
+          <h1>Placement Readiness Predictor</h1>
+          <p>Predict. Prepare. Get Placement Ready.</p>
+          <div class="hero-actions">
+            <a href="#assessment-form" class="btn btn-primary">Check My Readiness</a>
+            <a href="/about" class="btn btn-outline-light">Learn More</a>
+          </div>
+          <div class="feature-pills">
+            <span>AI Prediction</span>
+            <span>Skill Analysis</span>
+            <span>Readiness Score</span>
+            <span>Recommendations</span>
+          </div>
+        </div>
+        <div class="hero-panel glass-card">
+          <div class="mini-metric">
+            <span>Placement Signals</span>
+            <strong>Awaiting profile</strong>
+          </div>
+          <div class="mini-chart">
+            <div class="chart-bar" style="height: 20%"></div>
+            <div class="chart-bar" style="height: 20%"></div>
+            <div class="chart-bar" style="height: 20%"></div>
+            <div class="chart-bar" style="height: 20%"></div>
+            <div class="chart-bar" style="height: 20%"></div>
+          </div>
+          <ul class="metric-list">
+            <li><span>CGPA</span><em>--</em></li>
+            <li><span>Coding</span><em>--</em></li>
+            <li><span>Communication</span><em>--</em></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="container py-5">
+      {% if error %}
+      <div class="alert alert-danger shadow-sm mb-4">{{ error }}</div>
+      {% endif %}
+
+      <section id="assessment-form" class="glass-card form-shell">
+        <div class="section-header mb-4">
+          <span class="eyebrow">Student assessment form</span>
+          <h2>Complete your profile</h2>
+        </div>
+
+        <form method="POST" action="/predict" novalidate>
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <div class="card-section">
+                <h3>Academic Details</h3>
+
+                <div class="mb-3">
+                  <label for="degree">Degree</label>
+                  <select id="degree" name="degree" class="form-control" required>
+                    <option value="">Select</option>
+                    <option>B.Tech</option>
+                    <option>B.E</option>
+                    <option>BCA</option>
+                    <option>B.Sc</option>
+                    <option>MCA</option>
+                    <option>B.Com</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="branch">Branch</label>
+                  <select id="branch" name="branch" class="form-control" required>
+                    <option value="">Select</option>
+                    <option>Computer Science</option>
+                    <option>Information Technology</option>
+                    <option>Electronics</option>
+                    <option>Mechanical</option>
+                    <option>Civil</option>
+                    <option>Electrical</option>
+                    <option>AI & Data Science</option>
+                    <option>Core</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="gender">Gender</label>
+                  <select id="gender" name="gender" class="form-control" required>
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="age">Age</label>
+                  <input type="number" id="age" name="age" class="form-control" min="18" max="35" required />
+                </div>
+
+                <div class="mb-3">
+                  <label for="cgpa">CGPA</label>
+                  <input type="number" id="cgpa" name="cgpa" class="form-control" step="0.1" min="0" max="10" required />
+                </div>
+
+                <div class="mb-3">
+                  <label for="attendance_percentage">Attendance (%)</label>
+                  <input type="number" id="attendance_percentage" name="attendance_percentage" class="form-control" step="1" min="0" max="100" required />
+                </div>
+
+                <div class="mb-3">
+                  <label for="backlogs">Backlogs</label>
+                  <input type="number" id="backlogs" name="backlogs" class="form-control" min="0" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card-section">
+                <h3>Aptitude</h3>
+                <div class="mb-3">
+                  <label for="quantitative_aptitude_score">Quantitative Aptitude</label>
+                  <input type="number" id="quantitative_aptitude_score" name="quantitative_aptitude_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="logical_reasoning_score">Logical Reasoning</label>
+                  <input type="number" id="logical_reasoning_score" name="logical_reasoning_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="verbal_ability_score">Verbal Ability</label>
+                  <input type="number" id="verbal_ability_score" name="verbal_ability_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="aptitude_score">Overall Aptitude</label>
+                  <input type="number" id="aptitude_score" name="aptitude_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card-section">
+                <h3>Technical Skills</h3>
+                <div class="mb-3">
+                  <label for="coding_score">Coding Score</label>
+                  <input type="number" id="coding_score" name="coding_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="technical_score">Technical Score</label>
+                  <input type="number" id="technical_score" name="technical_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="dsa_score">DSA Score</label>
+                  <input type="number" id="dsa_score" name="dsa_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="github_projects">GitHub Projects</label>
+                  <input type="number" id="github_projects" name="github_projects" class="form-control" min="0" required />
+                </div>
+                <div class="mb-3">
+                  <label for="leetcode_problems">LeetCode Problems</label>
+                  <input type="number" id="leetcode_problems" name="leetcode_problems" class="form-control" min="0" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card-section">
+                <h3>Communication</h3>
+                <div class="mb-3">
+                  <label for="communication_score">Communication Score</label>
+                  <input type="number" id="communication_score" name="communication_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="english_score">English Score</label>
+                  <input type="number" id="english_score" name="english_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="soft_skills_score">Soft Skills</label>
+                  <input type="number" id="soft_skills_score" name="soft_skills_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="group_discussion_score">Group Discussion</label>
+                  <input type="number" id="group_discussion_score" name="group_discussion_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="mock_interview_score">Mock Interview</label>
+                  <input type="number" id="mock_interview_score" name="mock_interview_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card-section">
+                <h3>Experience</h3>
+                <div class="mb-3">
+                  <label for="projects_count">Number of Projects</label>
+                  <input type="number" id="projects_count" name="projects_count" class="form-control" min="0" required />
+                </div>
+                <div class="mb-3">
+                  <label for="major_projects">Major Projects</label>
+                  <input type="number" id="major_projects" name="major_projects" class="form-control" min="0" required />
+                </div>
+                <div class="mb-3">
+                  <label for="internship_months">Internship Months</label>
+                  <input type="number" id="internship_months" name="internship_months" class="form-control" min="0" required />
+                </div>
+                <div class="mb-3">
+                  <label for="certifications_count">Certifications</label>
+                  <input type="number" id="certifications_count" name="certifications_count" class="form-control" min="0" required />
+                </div>
+                <div class="mb-3">
+                  <label for="hackathon_participation">Hackathons</label>
+                  <input type="number" id="hackathon_participation" name="hackathon_participation" class="form-control" min="0" required />
+                </div>
+                <div class="mb-3">
+                  <label for="placement_training_attendance">Placement Training Attendance</label>
+                  <input type="number" id="placement_training_attendance" name="placement_training_attendance" class="form-control" step="1" min="0" max="100" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="card-section">
+                <h3>Resume</h3>
+                <div class="mb-3">
+                  <label for="resume_score">Resume Score</label>
+                  <input type="number" id="resume_score" name="resume_score" class="form-control" step="1" min="0" max="100" required />
+                </div>
+                <div class="mb-3">
+                  <label for="academic_consistency">Academic Consistency</label>
+                  <input type="number" id="academic_consistency" name="academic_consistency" class="form-control" step="1" min="0" max="100" required />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-5">
+            <button type="submit" class="btn btn-primary btn-lg">Predict My Readiness</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
